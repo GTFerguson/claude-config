@@ -39,6 +39,7 @@ After editing rules or skills, commit and push — the changes are already live 
 
 | Rule | What It Enforces |
 |------|-----------------|
+| [deliverable-author-voice](rules/deliverable-author-voice.md) | Deliverables use Gary's first-person singular voice; no assistant co-authorship |
 | [code-comments](rules/code-comments.md) | Comments explain WHY not WHAT, no internal references |
 | [code-intel](rules/code-intel.md) | nkrdn knowledge graph — when and how to query code structure |
 | [markdown-formatting](rules/markdown-formatting.md) | Obsidian compatibility — blank lines before tables, callouts, mermaid |
