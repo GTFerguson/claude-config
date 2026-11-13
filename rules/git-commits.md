@@ -24,21 +24,31 @@ tell Gary. For pushed history, ask before rewriting.
 
 ## Pull request publication
 
-Gary's explicit approval boundary, 22 October 2026: prepare the work locally,
-then show the exact PR draft in chat and wait for approval before publishing.
+Gary's approval boundary, clarified 13 November 2026: **approval is required
+for initial PR creation only. Routine updates to an existing PR proceed without
+asking again.** This supersedes the broader 22 October 2026 rule.
 
-- Before creating or changing a PR, show the destination repository, base/head
-  branches, exact title and body, and any other proposed metadata or state change.
-  A draft PR on GitHub is still publication and requires approval.
+- Before creating a PR, show the destination repository, base/head branches,
+  exact title and body, and proposed metadata. Wait for approval before creating
+  it. Creating a draft PR on GitHub also requires this initial approval.
+- Once the PR exists, carry the assigned work through fixes, verification,
+  commits and pushes to its existing branch without requesting another approval.
+  Resolve merge conflicts, bring the branch up to date with its base, address
+  review feedback, and update its title, description and routine metadata as
+  needed to describe the actual work. These follow-up updates do not require
+  a new wording draft or separate push approval.
+- A request to fix an existing PR includes publishing the verified fix to that
+  PR branch. Do not stop with local commits or leave GitHub showing stale code
+  or unresolved conflicts. Read the PR back after pushing and report its actual
+  head and mergeability.
 - Lead the title and description with the actual behavior changed. Put audit
   context, added tests, verification and material limitations after the fix.
-- Suggestions such as "we could do a PR" authorize preparation, not publication
-  of unseen wording. Tool access, saved command grants, an automatic review,
-  silence and a commentary announcement are not approval of the draft.
-- Carry out an explicitly approved concrete draft without asking again. Approval
-  for one PR or wording does not cover materially different wording, another PR,
-  comments, reviews, merging, closing, or reopening.
-- Local edits, verification and commits can proceed within the task. A push needs
-  explicit authority; local commit authority alone does not provide it.
+- Initial approval applies to that PR, not to creating a different PR. Merging
+  or closing a PR, force-pushing/replacing published history, deploying, and
+  unrelated external communication still require their own task authority.
+  The existing Linear and Slack draft-approval rules are unchanged.
+- Suggestions such as "we could do a PR" authorize preparing the initial draft,
+  not publishing it. Tool access, saved command grants, an automatic review,
+  silence and a commentary announcement are not approval to create a PR.
 - Apply this boundary through every interface, including CLI, API, connector,
   browser and scripts. Do not switch interfaces to bypass a prompt or rejection.
