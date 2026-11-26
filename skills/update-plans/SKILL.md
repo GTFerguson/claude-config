@@ -30,6 +30,8 @@ Key distinctions to internalise:
 
 For handoff-heavy cleanup, inventory the execution owners by ticket/capability/checkout before auditing individual files. Follow `~/.claude/rules/handoff-maintenance.md`. A completed review or implementation checkpoint can be retired while parent acceptance remains, provided every unique open obligation, exact pending approval and recovery/evidence pointer transfers to the canonical owner first. This is `consolidate`, not whole-scope `delete` and not proof of acceptance.
 
+Dormant follow-up/recovery and deliverable-closeout records can transfer to their existing plan/result/deliverable owner; incomplete acceptance alone does not justify keeping an active handoff. Preserve remaining work without marking it shipped or creating a renamed archive.
+
 Include a precise retire-to-owner map and preservation checklist in the proposal. Read current files again before editing to preserve concurrent changes. Replace stale operative sections throughout retained handoffs rather than adding a newer banner. Update active incoming links, board and indexes in the same change; leave frozen archives untouched. Run the project's lifecycle checker when present. Prefer an existing issue/plan owner over filing another quick-fix for an already tracked gap.
 
 Keep source-verification dates separate from live ticket/provider/consumer observations. Do not refresh metadata as though a source audit established deployment or acceptance. After approved consolidation, verify that every remaining obligation and pending draft has one owner, and commit the tested increment under the project's delivery rules.

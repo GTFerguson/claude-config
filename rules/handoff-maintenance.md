@@ -6,6 +6,10 @@ Handoffs hold current execution and recovery state, not session transcripts. Dur
 
 Read the project's board/index and search existing handoffs by ticket, capability and checkout. Reuse the canonical owner, including when a new session does review, debugging, benchmarking or rollout for that stream. A different session, phase, model or PR review is not by itself a new workstream. Create a separate handoff only for independently executable remaining scope; record the boundary and owner in the index/board. Follow the project's metadata and validation contract when present.
 
+## Distinguish active execution from retained scope
+
+An unfinished acceptance item, backlog ticket or built-but-undelivered document is not evidence of active work. Keep a handoff for explicitly resumed execution or a concrete delivery gate currently being pursued; identify external waits honestly. Put dormant resumption/recovery notes in the existing plan, result or deliverable owner and link that destination from the board. Do not create an archive of renamed handoffs. On resumption, use that owner and transfer execution ownership if a new active handoff is justified, so the same ticket never acquires two competing records. A source audit or document rewrite must not make a stream appear active.
+
 ## Replace current state instead of appending history
 
 Keep one current summary and next-action list. A merge, accepted result, completed review or changed decision replaces every superseded operative instruction in that file, including old pending-draft claims. Compress useful shipped context to a short stub linked to actual source/contracts/evidence. Retain rejected approaches only when they prevent a concrete repeated mistake. Do not accumulate per-session diaries, full published draft text, copied rules or old inventories of unrelated dirty files.
