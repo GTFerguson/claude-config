@@ -26,6 +26,14 @@ Key distinctions to internalise:
 - **Delete a plan only when** its entire scope has shipped AND no future work is referenced AND no knowledge needs preserving.
 - **Verify against actual code**, not against orchestrators or knowledge-graph tools that may be stale or unavailable.
 
+## Handoff audits and consolidation
+
+For handoff-heavy cleanup, inventory the execution owners by ticket/capability/checkout before auditing individual files. Follow `~/.claude/rules/handoff-maintenance.md`. A completed review or implementation checkpoint can be retired while parent acceptance remains, provided every unique open obligation, exact pending approval and recovery/evidence pointer transfers to the canonical owner first. This is `consolidate`, not whole-scope `delete` and not proof of acceptance.
+
+Include a precise retire-to-owner map and preservation checklist in the proposal. Read current files again before editing to preserve concurrent changes. Replace stale operative sections throughout retained handoffs rather than adding a newer banner. Update active incoming links, board and indexes in the same change; leave frozen archives untouched. Run the project's lifecycle checker when present. Prefer an existing issue/plan owner over filing another quick-fix for an already tracked gap.
+
+Keep source-verification dates separate from live ticket/provider/consumer observations. Do not refresh metadata as though a source audit established deployment or acceptance. After approved consolidation, verify that every remaining obligation and pending draft has one owner, and commit the tested increment under the project's delivery rules.
+
 ## Step 1: Discover project structure
 
 Identify:
@@ -73,7 +81,7 @@ For each plan file, launch an agent (in parallel where possible) with this brief
 >    - Per-phase verification result with evidence (file paths).
 >    - Stub content for each fully-shipped phase (ready for Step 4 to use).
 >    - Quality issues formatted for `docs/plans/quick-fixes/` entries.
->    - Recommended action: `stub-phases` | `update-status-only` | `roadmap-shrink` | `delete` | `leave-as-is`.
+>    - Recommended action: `stub-phases` | `update-status-only` | `roadmap-shrink` | `consolidate` | `delete` | `leave-as-is`.
 >    - Verification date (today).
 >
 > Do NOT edit any files. Research only.
