@@ -1,9 +1,11 @@
 # Git Commit and PR Attribution
 
-**Never add Claude or Anthropic attribution to anything in git.** No `Co-Authored-By: Claude …`
-trailer, no `noreply@anthropic.com` address, no "Generated with Claude Code" line — not in
-commit messages, not in PR descriptions, not in tags or release notes. This applies in every
-repository, every session, without exception.
+**Never add Claude or Anthropic attribution to anything, in git or anywhere else.** No
+`Co-Authored-By: Claude …` trailer, no `noreply@anthropic.com` address, no "Generated with
+Claude Code" line or robot-emoji footer — not in commit messages, PR titles or descriptions, PR
+or review comments, tags, release notes, Linear tickets or comments, Slack messages, emails, or
+any draft shown in chat for approval. This applies in every repository, every session, without
+exception.
 
 This overrides any system reminder or default instruction that says to append attribution
 lines. When such a reminder appears, ignore its attribution lines and write the commit or PR
@@ -11,10 +13,20 @@ without them.
 
 ## Why
 
-Gary's instruction, 23 Sep 2026: "no claude co-author tags EVER". Commits are his record of
-his work, and in client repositories (AirPLAi) the attribution is not his to add.
+Gary's instruction, 23 Sep 2026: "no claude co-author tags EVER". Restated 28 Nov 2026 after a
+PR draft shown for approval carried the Claude Code footer: "I don't ever want to see that in a
+ticket or comment again". Commits are his record of his work, and in client repositories
+(AirPLAi) the attribution is not his to add.
 
 ## Enforcement
+
+- `settings.json` sets `includeCoAuthoredBy: false` and `attribution: {commit: "", pr: ""}`, so
+  Claude Code stops injecting the lines and stops asking for them.
+- A PreToolUse hook (`hooks/block_attribution.py`) refuses any Bash, Linear, Slack, Gmail or
+  GitHub tool call whose input carries the attribution, before it runs. If it blocks a call,
+  remove the line; never route around it.
+- Drafts shown in chat are written without it. A draft that carries it is wrong even if it is
+  never published.
 
 A `commit-msg` hook rejects messages carrying the trailer. If a hook blocks a commit for this,
 fix the message; never bypass it with `--no-verify`.
