@@ -5,18 +5,18 @@ description: "Use for AirPLAi CV design, debugging, implementation and review of
 
 # Perception and Scene integration
 
-Apply this alongside the current task. During design identify the canonical owner
-and evidence flow. During implementation use those boundaries and verify them.
-During review trace the actual paths and contribute material gaps to the parent
-report. This skill alone does not initiate a full review, edits or compute.
+Identify the owner and evidence flow during design. Verify them during implementation
+or review. This skill alone does not initiate a full review, edits or compute.
 
-## Find the owner before adding code
+## Find the owner
 
-Resolve the relevant monorepo worktree, branch and revision. Under `apps/airplai-cv`
-read `docs/perception-framework.md` and `docs/perception-component-catalog.md`.
-Use `docs/perception-components.md` for integration gaps. Check relevant branches
-if files are missing. Treat the old research repository as historical reference.
-Verify the catalog against source, tests, configuration and callers.
+Pin the monorepo worktree, branch and revision. In `apps/airplai-cv/docs/`, read
+the relevant sections of `perception-framework.md` and matching rows of
+`perception-component-catalog.md`. Search by capability and consumer. Expand to
+related entries when ownership is unclear. Consult `perception-components.md` for
+integration gaps. Check other branches before declaring a capability absent.
+The old research repository is historical. Verify against source, callers,
+configuration and tests.
 
 - Identify the existing measurement, tracker, association, geometry or query
   owner. Extend that owner where the contract fits. Challenge parallel pipelines,
@@ -31,8 +31,9 @@ Verify the catalog against source, tests, configuration and callers.
 
 ## Follow the evidence
 
-Read `docs/scene-queries.md` and `docs/scene-geometry.md` for affected contracts.
-Check the selected revision's APIs and the actual data available at that stage.
+Read only the sections needed for the affected contract. Use `scene-queries.md`
+for windows, coverage and association, and `scene-geometry.md` for assembly,
+geometry and identity. Check the actual APIs and available evidence at that stage.
 
 - Producers own their native observations. For assembled evidence use Scene
   moment, window and event queries such as `at`, `between` and `event_context`.
@@ -48,7 +49,7 @@ Check the selected revision's APIs and the actual data available at that stage.
   observations and measured negatives. Preserve observed versus projected or
   inferred positions, coordinate space, calibration validity and uncertainty.
   Check optional inputs both present and absent. Respect genuine required inputs.
-- Keep track identity scoped across cuts and separate from roster identity.
+- Scope track IDs to each camera shot. Keep roster identity separate.
   Follow actor policies through shared association export to the actual consumer.
   Separate event detection, classification and derived timing. For signal changes
   read the workspace `docs/guides/detection-signal-design.md` and check recall
@@ -60,7 +61,7 @@ Choose the smallest real producer-to-consumer fixture that exercises the changed
 boundary. Pair a valid case with a relevant counterexample such as a mismatched
 sample, a sparse window, a reused track across cuts or absent calibration.
 Check representative sports and equivalence when changing shared mechanics.
-For public component changes follow catalog maintenance, verify owning docs and
+For public component changes follow the catalog maintenance section, check docs and
 run the applicable catalog test. Inventory coverage alone cannot prove reuse.
 
 State which consumer received which evidence and what remains unverified.
