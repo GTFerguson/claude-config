@@ -26,6 +26,10 @@ Read every changed source file in full. When a diff is too large to hold at once
    tests needed to trace its behavior. Record each finding in the file when it is
    verified, with its priority, location, trigger and evidence, then mark the chunk
    done. Record clean areas and open questions too.
+   Then post a short checkpoint in chat: the chunk just finished, its findings in a
+   line each, what it cleared, and how many chunks remain. Keep working without
+   waiting for a reply; if Gary responds, fold his direction into the remaining
+   chunks and the findings file.
 3. Continue until every chunk is marked done. Independent chunks may go to read-only
    reviewers in parallel; verify what they report before recording it.
 4. Build the report from the findings file, re-ranked across chunks. Unread changed
