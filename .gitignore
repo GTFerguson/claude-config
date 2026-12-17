@@ -13,3 +13,7 @@
 !shell/**
 !README.md
 !CLAUDE.md
+
+# App-managed skill folders: claude.ai sync copies and deleted skills
+skills/synced/
+skills/.trash/
