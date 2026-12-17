@@ -9,6 +9,9 @@ Follow the workspace `.agents/skills/airplai-review-foundation/SKILL.md` and its
 links, giving the target repository contract precedence. If unavailable, report
 the gap. Apply [airplai-cv-perception](../airplai-cv-perception/SKILL.md) once
 for affected perception paths. Stay read-only unless assigned implementation.
+A review or repeat pass Gary asks for on his own open PR or uncommitted work
+is an implementation assignment: fix the material findings, verify them and
+push to that PR.
 
 ## Challenge the change
 
@@ -29,7 +32,8 @@ Choose relevant questions and fold the evidence into the foundation review.
 ## Independent challenge
 
 For substantial changes spanning contracts, choose one high-risk assumption.
-On repeat passes prefer an overlooked boundary. When authorized and available,
+Prefer the invariant that, if wrong, exceeds a limit, loses work or corrupts
+data. On repeat passes prefer an overlooked boundary. When authorized and available,
 give one fresh-context, read-only reviewer the question, constraints and relevant
 artifacts. For PRs supply pinned base and head revisions. For uncommitted work
 supply the worktree, HEAD, scoped staged and unstaged diffs and relevant untracked
