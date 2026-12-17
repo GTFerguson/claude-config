@@ -37,8 +37,9 @@ the record to work from, instead of recalling details from the conversation.
 4. When every chunk is done, build the report from the file, re-ranked across
    chunks. Unread changed source is not a reportable limit; only Gary can scope a
    file out.
-5. The file is temporary. Delete it once the review is delivered and Gary has
-   finished with it; never commit it.
+5. The file is untracked scratch, never committed. Deleting it is part of finishing
+   the review: once the review comment is posted (or, for Gary's own work, the
+   fixes are pushed) and nothing in it is still open, remove it and say so.
 
 These AirPLAi skills link sibling skills by relative path (`../code-review/SKILL.md`,
 `../airplai-cv/SKILL.md`). Here they are installed alone, so resolve those links
