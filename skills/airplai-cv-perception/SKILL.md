@@ -65,7 +65,10 @@ For public component changes follow the catalog maintenance section, check docs 
 run the applicable catalog test. Inventory coverage alone cannot prove reuse.
 
 State which consumer received which evidence and what remains unverified.
-For quality claims lead with recall percentage, matched/reference counts and
-misses, then precision, coverage and cost. Use the existing airplai-cv workflow
-for data and evaluation constraints. Keep heavy work off the laptop and respect
-existing authorization for hosted work.
+When a matching criterion and reference population define recall, lead with
+recall percentage, matched/reference counts and misses, then precision, coverage
+and cost. For continuous measurements compare like-for-like samples in native
+units with counts and coverage.
+
+Use the existing airplai-cv workflow for data and evaluation constraints. Keep
+heavy work off the laptop and respect existing authorization for hosted work.

@@ -30,8 +30,10 @@ Choose relevant questions and fold the evidence into the foundation review.
 
 For substantial changes spanning contracts, choose one high-risk assumption.
 On repeat passes prefer an overlooked boundary. When authorized and available,
-give one fresh-context, read-only reviewer the question, constraints, pinned
-revisions and relevant artifacts. Withhold prior conclusions. Ask for a concrete
+give one fresh-context, read-only reviewer the question, constraints and relevant
+artifacts. For PRs supply pinned base and head revisions. For uncommitted work
+supply the worktree, HEAD, scoped staged and unstaged diffs and relevant untracked
+file contents. Exclude unrelated edits and prior conclusions. Ask for a concrete
 counterexample or supporting evidence only. Exclude further delegation and a
 second full review. Otherwise test the assumption yourself and disclose the
 lack of independence.
