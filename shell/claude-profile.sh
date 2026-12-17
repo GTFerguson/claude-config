@@ -19,3 +19,14 @@ unset __claude_launcher_dir __claude_path
 
 claude-work()     { CLAUDE_PROFILE=work claude "$@"; }
 claude-personal() { CLAUDE_PROFILE=personal claude "$@"; }
+
+# Send work directories to the personal account until a time, e.g. `claude-work-off 21:00`.
+# Applies to sessions started after it runs; `claude-work-on` ends it early.
+claude-work-off() {
+    local until_ts
+    until_ts=$(date -d "${1:?usage: claude-work-off HH:MM}" +%s) || return
+    [ "$until_ts" -gt "$(date +%s)" ] || until_ts=$(date -d "tomorrow $1" +%s)
+    echo "$until_ts" > "${CLAUDE_WORK_CONFIG_DIR:-$HOME/.claude-work}/personal-until"
+    echo "Work directories use the personal account until $(date -d "@$until_ts" '+%a %H:%M')"
+}
+claude-work-on() { rm -f "${CLAUDE_WORK_CONFIG_DIR:-$HOME/.claude-work}/personal-until"; echo "Work account restored"; }

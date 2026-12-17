@@ -14,6 +14,20 @@ work_config_dir="${CLAUDE_WORK_CONFIG_DIR:-$HOME/.claude-work}"
 work_paths="${CLAUDE_WORK_PATHS:-$HOME/projects/airplai}"
 
 profile="${CLAUDE_PROFILE:-}"
+
+# A temporary override (set by claude-work-off) sends work directories to the
+# personal account until a deadline, e.g. while the work plan's usage is spent.
+# It lives in a file rather than the environment so launchers like CADE see it.
+override_file="$work_config_dir/personal-until"
+if [ -z "$profile" ] && [ -r "$override_file" ]; then
+    until_ts=$(cat "$override_file")
+    if [ "$(date +%s)" -lt "${until_ts:-0}" ] 2>/dev/null; then
+        profile=personal
+    else
+        rm -f "$override_file"
+    fi
+fi
+
 if [ -z "$profile" ]; then
     profile=personal
     for p in $work_paths; do
@@ -24,6 +38,10 @@ fi
 
 if [ "$profile" = work ] && [ -z "${CLAUDE_CONFIG_DIR:-}" ]; then
     export CLAUDE_CONFIG_DIR="$work_config_dir"
+elif [ "$profile" = personal ] && [ "${CLAUDE_CONFIG_DIR:-}" = "$work_config_dir" ]; then
+    # Terminals opened from a work session inherit its config dir; a personal
+    # choice must still reach the default login rather than silently stay on work.
+    unset CLAUDE_CONFIG_DIR
 fi
 
 # Hand off to the first `claude` on PATH that is not this script
