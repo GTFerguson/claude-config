@@ -16,24 +16,29 @@ choosing an approach. Skip it for unrelated admin, styling and deployment-only
 changes. Respect explicit skill choices. Ordinary coding does not start a review.
 
 Read every changed source file in full. When a diff is too large to hold at once
-(roughly 1,500 changed source lines or more), review it in increments:
+(roughly 1,500 changed source lines or more), review it in increments, kept in a
+markdown review file: `/home/gary/projects/airplai/.local/reviews/<target>.md`
+(for example `pr-1801.md`). It is Gary's window on the review while it runs and
+the record to work from, instead of recalling details from the conversation.
 
-1. Before reading, list the changed files and group them into chunks by subsystem,
-   in the order the repository's review contract gives (contracts first, then logic,
-   persistence, tools, tests, documentation). Write the chunk list to a findings
-   file in the session scratchpad, with the base and head revisions.
+1. Before reading, create the file and give Gary its full path once. Record the
+   target, base and head revisions, and the changed files grouped into chunks by
+   subsystem, in the order the repository's review contract gives (contracts
+   first, then logic, persistence, tools, tests, documentation).
 2. Review one chunk at a time. Read its files completely, with the callers and
-   tests needed to trace its behavior. Record each finding in the file when it is
-   verified, with its priority, location, trigger and evidence, then mark the chunk
-   done. Record clean areas and open questions too.
-   Then post a short checkpoint in chat: the chunk just finished, its findings in a
-   line each, what it cleared, and how many chunks remain. Keep working without
-   waiting for a reply; if Gary responds, fold his direction into the remaining
-   chunks and the findings file.
-3. Continue until every chunk is marked done. Independent chunks may go to read-only
-   reviewers in parallel; verify what they report before recording it.
-4. Build the report from the findings file, re-ranked across chunks. Unread changed
-   source is not a reportable limit; only Gary can scope a file out.
+   tests needed to trace its behavior. Record each finding in the file as soon as
+   it is verified, with its priority, location, trigger and evidence. When the
+   chunk is finished, record what it cleared and its open questions, and mark it
+   done. Keep working; if Gary comments, apply his direction to the remaining
+   chunks and note it in the file.
+3. Before each chunk and before reporting, reread the file rather than relying on
+   memory of earlier chunks. Independent chunks may go to read-only reviewers in
+   parallel; verify what they report before recording it.
+4. When every chunk is done, build the report from the file, re-ranked across
+   chunks. Unread changed source is not a reportable limit; only Gary can scope a
+   file out.
+5. The file is temporary. Delete it once the review is delivered and Gary has
+   finished with it; never commit it.
 
 These AirPLAi skills link sibling skills by relative path (`../code-review/SKILL.md`,
 `../airplai-cv/SKILL.md`). Here they are installed alone, so resolve those links
